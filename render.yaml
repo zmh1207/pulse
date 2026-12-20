@@ -1,0 +1,18 @@
+# Render Blueprint：放在仓库根目录才能被自动识别（rootDir 指向 backend）
+# 用法：Render → New → Blueprint → 选本仓库，会自动建好 Web Service
+services:
+  - type: web
+    name: pulse-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: DATA_SOURCE
+        value: mock

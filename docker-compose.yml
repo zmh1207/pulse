@@ -1,0 +1,18 @@
+services:
+  pulse:
+    build: .
+    # 服务器重启、容器崩溃、Docker 升级后都会自动拉起——"随时随地可访问"的关键
+    restart: unless-stopped
+    # 直接映射到 80：浏览器只输 IP 就能访问，不用带 :8000
+    # 若前面要挂 Caddy/Nginx 做域名 + HTTPS，把这行改成 "127.0.0.1:8000:8000"
+    ports:
+      - "80:8000"
+    environment:
+      - PORT=8000
+      - DATA_SOURCE=mock
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

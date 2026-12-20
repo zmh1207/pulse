@@ -1,0 +1,20 @@
+/* Apple 扁平暗黑设计 Token —— 唯一的视觉真源 */
+:root {
+  --bg-canvas: #000000;
+  --bg-surface: #161617;
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --accent-interactive: #2997ff;
+  --signal-up: #30d158;
+  --signal-down: #ff453a;
+
+  /* 由配色开关覆盖：默认国际习惯（绿涨红跌） */
+  --up: var(--signal-up);
+  --down: var(--signal-down);
+}
+
+[data-market-color='cn'] {
+  --up: var(--signal-down);
+  --down: var(--signal-up);
+}

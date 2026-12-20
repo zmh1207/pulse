@@ -1,0 +1,6 @@
+# 服务器端 Docker 覆盖配置（可选路线）
+# 用法：APP_PORT=80 docker compose -f docker-compose.yml -f deploy/docker-compose.deploy.yml up -d --build
+services:
+  pulse:
+    ports:
+      - "${APP_PORT:-80}:8000"
